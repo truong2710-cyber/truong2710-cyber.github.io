@@ -138,7 +138,7 @@ page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truo
 {pubs}</section>
 <section id="cv"><h2>Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
 <h2 class="sub">Skills</h2>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
-<footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration. References are available on request.</p><div class="links">{links}</div></div></footer>
+<footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration.</p><div class="links">{links}</div></div></footer>
 <script src="/app.js"></script></body></html>"""
 (out / "index.html").write_text(page)
 
