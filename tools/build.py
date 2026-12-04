@@ -39,17 +39,17 @@ PUBS = [
      "https://bmva-archive.org.uk/bmvc/2024/papers/Paper_14/paper.pdf",
      "https://github.com/cvlab-stonybrook/scenes100/tree/main/moe"),
     ("wsn", "STEAM: Securing the connections in wireless sensor networks with varying target priority",
-     f"{ME}, Minh T. Trinh, Hien Q. Ta, Hanh T. Nguyen, Binh T.T. Huynh", "Computer Networks, 277, 112024, 2026", "steam",
+     f"{ME}, Minh T. Trinh, Hien Q. Ta, Hanh T. Nguyen, Binh T.T. Huynh", "Computer Networks, 2026", "steam",
      "https://doi.org/10.1016/j.comnet.2026.112024", None),
     ("wsn", "SPARTA-GEMSTONE: A two-phase approach for efficient node placement in 3D WSNs under Q-Coverage and Q-Connectivity constraints",
      f"{ME}, The Minh Trinh, Thi Hanh Nguyen, Van Chien Trinh, Thi Thanh Binh Huynh, Xuan Thang Nguyen, Cong Phap Huynh",
-     f"{JNCA}, 239, 104175, 2025", "sparta_gemstone", "https://doi.org/10.1016/j.jnca.2025.104175", "https://github.com/truong2710-cyber/SPARTA-GEMSTONE"),
+     f"{JNCA}, 2025", "sparta_gemstone", "https://doi.org/10.1016/j.jnca.2025.104175", "https://github.com/truong2710-cyber/SPARTA-GEMSTONE"),
     ("wsn", "Striking the perfect balance: Multi-objective optimization for minimizing deployment cost and maximizing coverage with Harmony Search",
      f"{ME}, Phuc Tan Nguyen, Thi Hanh Nguyen, Thi Thanh Binh Huynh, Van Chien Trinh, Mikael Gidlund",
-     f"{JNCA}, 232, 104006, 2024", "hsa", "https://doi.org/10.1016/j.jnca.2024.104006", "https://github.com/truong2710-cyber/HSA"),
+     f"{JNCA}, 2024", "hsa", "https://doi.org/10.1016/j.jnca.2024.104006", "https://github.com/truong2710-cyber/HSA"),
     ("wsn", "Node placement optimization under Q-Coverage and Q-Connectivity constraints in wireless sensor networks",
      f"Thi Hanh Nguyen, Thi Thanh Binh Huynh, {ME}, Phuc Tan Nguyen, Cong Phap Huynh",
-     f"{JNCA}, 212, 103578, 2023", "node", "https://doi.org/10.1016/j.jnca.2022.103578", "https://github.com/truong2710-cyber/GLA-CMFA"),
+     f"{JNCA}, 2023", "node", "https://doi.org/10.1016/j.jnca.2022.103578", "https://github.com/truong2710-cyber/GLA-CMFA"),
 ]
 
 # Abstracts, keyed by title, from the BibTeX file kept in tools/.
