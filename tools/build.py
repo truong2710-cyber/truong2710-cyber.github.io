@@ -175,9 +175,9 @@ ICONS = {
 AREA = {"med": "Medical imaging", "cv": "Object detection", "wsn": "Sensor networks"}
 NAV = ('<header><nav class="wrap" aria-label="Main"><strong><a href="/">Truong Q. Vu</a></strong>'
        '<a href="/#about">About</a><a href="/#publications">Publications</a><a href="/#cv">CV</a><a href="/#contact">Contact</a></nav></header>')
-fig_out = out / "img" / "papers"
-if fig_out.exists():
-    shutil.rmtree(fig_out)
+import json  # noqa: E402
+
+FIGS = json.loads((tools / "figures.json").read_text())  # written by tools/figures.py
 
 
 def cell(text, tag):
@@ -190,11 +190,18 @@ def table_html(t, number):
     width = len(t["head"])
     head = "".join(f'<th scope="col">{h}</th>' for h in t["head"])
     body = ""
-    for kind, cells in t["rows"]:
+    rows = t["rows"]
+    for n, (kind, cells) in enumerate(rows):
         if kind == "group":
             body += f'<tr class="group"><th colspan="{width}" scope="colgroup">{cells}</th></tr>'
             continue
-        first = f'<th scope="row">{cells[0]}</th>'
+        first = ""
+        if cells[0]:
+            # A row label followed by rows with an empty label spans them.
+            span = 1
+            while n + span < len(rows) and rows[n + span][0] != "group" and rows[n + span][1][0] == "":
+                span += 1
+            first = f'<th scope="row" rowspan="{span}" class="span">{cells[0]}</th>' if span > 1 else f'<th scope="row">{cells[0]}</th>'
         body += f'<tr class="{kind}">{first}' + "".join(cell(c, "td") for c in cells[1:]) + "</tr>"
     center = " center" if t.get("center") else ""
     return (f'<figure class="table{center}"><figcaption><b>Table {number}.</b> {t["caption"]}</figcaption>'
@@ -202,9 +209,22 @@ def table_html(t, number):
 
 
 def figure_html(slug, name, caption, number):
-    src = f"/img/papers/{slug}/{name}.jpg"
-    return (f'<figure class="fig"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{html.escape(caption)}" loading="lazy"></a>'
-            f'<figcaption><b>Figure {number}.</b> {caption}</figcaption></figure>')
+    fig = FIGS[slug][name]
+    alt = html.escape(caption, quote=True)
+    rows = ""
+    for row in fig["rows"]:
+        label = f'<p class="row-label">{row["label"]}</p>' if row["label"] else ""
+        cells = ""
+        for p in row["panels"]:
+            sub_label = f'<span class="sub">{p["label"]}</span>' if p["label"] else ""
+            cells += (f'<div class="panel" style="flex:{p["aspect"]} 1 0"><a href="{p["zoom"]}" target="_blank" rel="noopener" title="Open full size">'
+                      f'<img src="{p["src"]}" alt="{alt}" loading="lazy" style="aspect-ratio:{p["aspect"]}"></a>{sub_label}</div>')
+        share = row.get("share", 1)
+        style = f' style="width:{share * 100:.2f}%"' if share < 1 else ""
+        many = " many" if len(row["panels"]) > 2 else ""
+        rows += f'{label}<div class="prow{many}"{style}>{cells}</div>'
+    return (f'<figure class="fig" style="--w:{fig["width"]}px"><div class="frame">{rows}</div>'
+            f'<figcaption><b>Figure {number}.</b> {caption} <span class="zoom-hint">Select the figure to open it at full size.</span></figcaption></figure>')
 
 
 def author_list(raw, marks):
@@ -216,12 +236,11 @@ def author_list(raw, marks):
 
 for index, (area, title, authors, venue, pic, paper, code) in enumerate(PUBS):
     slug, summary, info = SLUGS[pic], abstracts.get(title, ""), DETAILS[SLUGS[pic]]
-    shutil.copytree(tools / "figures" / slug, fig_out / slug)
     short = html.escape(info["tldr"])
     top = head.replace("<title>Truong Q. Vu: medical imaging and computer vision research</title>", f"<title>{html.escape(title)}</title>")
     top = top.replace(f'content="{DESC}"', f'content="{short}"').replace('content="Truong Q. Vu"', f'content="{html.escape(title)}"')
     top = top.replace(f'content="{SITE}/"', f'content="{SITE}/papers/{slug}/"')
-    top = top.replace(f"{SITE}/img/portrait.jpg", f"{SITE}/img/papers/{slug}/{info['teaser'][0]}.jpg")
+    top = top.replace(f"{SITE}/img/portrait.jpg", SITE + FIGS[slug][info["teaser"][0]]["rows"][0]["panels"][0]["src"])
 
     affil = "".join(f"<span><sup>{i}</sup>{a}</span>" for i, a in enumerate(info["affiliations"], 1))
     equal = '<p class="equal">* Equal contribution</p>' if "*" in authors else ""

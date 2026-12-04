@@ -1,0 +1,661 @@
+{
+ "japc": {
+  "overview": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/japc/overview-00.webp",
+       "aspect": 1.6557,
+       "label": "(a) Few-shot multi-rater pipeline",
+       "zoom": "/img/papers/japc/overview-00.pdf"
+      },
+      {
+       "src": "/img/papers/japc/overview-01.webp",
+       "aspect": 0.7144,
+       "label": "(b) Inside JAPC",
+       "zoom": "/img/papers/japc/overview-01.pdf"
+      }
+     ],
+     "share": 1
+    },
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/japc/overview-10.webp",
+       "aspect": 3.417,
+       "label": "(c) Pseudo-style generation",
+       "zoom": "/img/papers/japc/overview-10-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "ct": {
+   "width": 640,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/japc/ct-00.webp",
+       "aspect": 3.4335,
+       "label": null,
+       "zoom": "/img/papers/japc/ct-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "mri": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/japc/mri-00.webp",
+       "aspect": 2.1522,
+       "label": null,
+       "zoom": "/img/papers/japc/mri-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ },
+ "prompt-adaptation": {
+  "arch": {
+   "width": 948,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/arch-00.webp",
+       "aspect": 2.1137,
+       "label": "(a) GroundingDINO",
+       "zoom": "/img/papers/prompt-adaptation/arch-00-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/arch-01.webp",
+       "aspect": 2.9721,
+       "label": "(b) With the proposed enhancer",
+       "zoom": "/img/papers/prompt-adaptation/arch-01-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "gallery": {
+   "width": 980,
+   "rows": [
+    {
+     "label": "Ground truth",
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-00.webp",
+       "aspect": 1.7778,
+       "label": "Scenes100",
+       "zoom": "/img/papers/prompt-adaptation/gallery-00-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-01.webp",
+       "aspect": 1.7778,
+       "label": "EgoPER",
+       "zoom": "/img/papers/prompt-adaptation/gallery-01-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-02.webp",
+       "aspect": 1.7792,
+       "label": "HOIST",
+       "zoom": "/img/papers/prompt-adaptation/gallery-02-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-03.webp",
+       "aspect": 1.4747,
+       "label": "OV-COCO",
+       "zoom": "/img/papers/prompt-adaptation/gallery-03-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-04.webp",
+       "aspect": 1.0,
+       "label": "RarePlanes",
+       "zoom": "/img/papers/prompt-adaptation/gallery-04-large.webp"
+      }
+     ],
+     "share": 1
+    },
+    {
+     "label": "Pre-trained GroundingDINO",
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-10.webp",
+       "aspect": 1.7778,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-10-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-11.webp",
+       "aspect": 1.7778,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-11-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-12.webp",
+       "aspect": 1.7792,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-12-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-13.webp",
+       "aspect": 1.4747,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-13-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-14.webp",
+       "aspect": 1.0,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-14-large.webp"
+      }
+     ],
+     "share": 1
+    },
+    {
+     "label": "With the trained prompt enhancer",
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-20.webp",
+       "aspect": 1.7778,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-20-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-21.webp",
+       "aspect": 1.7778,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-21-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-22.webp",
+       "aspect": 1.7792,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-22-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-23.webp",
+       "aspect": 1.4747,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-23-large.webp"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/gallery-24.webp",
+       "aspect": 1.0,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/gallery-24-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "lowdata": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-00.webp",
+       "aspect": 1.0052,
+       "label": "Scenes100",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-00.pdf"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-01.webp",
+       "aspect": 1.0052,
+       "label": "EgoPER",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-01.pdf"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-02.webp",
+       "aspect": 1.0052,
+       "label": "HOIST",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-02.pdf"
+      }
+     ],
+     "share": 1.0
+    },
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-10.webp",
+       "aspect": 1.0052,
+       "label": "OV-COCO",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-10.pdf"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-11.webp",
+       "aspect": 1.0052,
+       "label": "RarePlanes",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-11.pdf"
+      },
+      {
+       "src": "/img/papers/prompt-adaptation/lowdata-12.webp",
+       "aspect": 1.0052,
+       "label": "Average",
+       "zoom": "/img/papers/prompt-adaptation/lowdata-12.pdf"
+      }
+     ],
+     "share": 1.0
+    }
+   ]
+  },
+  "rank": {
+   "width": 736,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/prompt-adaptation/rank-00.webp",
+       "aspect": 2.8386,
+       "label": null,
+       "zoom": "/img/papers/prompt-adaptation/rank-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ },
+ "scene-adaptive-detection": {
+  "overview": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/scene-adaptive-detection/overview-00.webp",
+       "aspect": 3.6502,
+       "label": null,
+       "zoom": "/img/papers/scene-adaptive-detection/overview-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "latency": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/scene-adaptive-detection/latency-00.webp",
+       "aspect": 3.0554,
+       "label": null,
+       "zoom": "/img/papers/scene-adaptive-detection/latency-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "ablation": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/scene-adaptive-detection/ablation-00.webp",
+       "aspect": 4.1259,
+       "label": null,
+       "zoom": "/img/papers/scene-adaptive-detection/ablation-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ },
+ "steam": {
+  "results": {
+   "width": 936,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/results-00.webp",
+       "aspect": 2.2583,
+       "label": null,
+       "zoom": "/img/papers/steam/results-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "paths": {
+   "width": 617,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/paths-00.webp",
+       "aspect": 2.6814,
+       "label": null,
+       "zoom": "/img/papers/steam/paths-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "locked": {
+   "width": 742,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/locked-00.webp",
+       "aspect": 2.0452,
+       "label": null,
+       "zoom": "/img/papers/steam/locked-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "hungarian": {
+   "width": 412,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/hungarian-00.webp",
+       "aspect": 2.1401,
+       "label": null,
+       "zoom": "/img/papers/steam/hungarian-00.pdf"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "terrains": {
+   "width": 980,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/terrains-00.webp",
+       "aspect": 0.9976,
+       "label": "Ha Noi",
+       "zoom": "/img/papers/steam/terrains-00.pdf"
+      },
+      {
+       "src": "/img/papers/steam/terrains-01.webp",
+       "aspect": 0.9976,
+       "label": "Thai Binh",
+       "zoom": "/img/papers/steam/terrains-01.pdf"
+      },
+      {
+       "src": "/img/papers/steam/terrains-02.webp",
+       "aspect": 0.9976,
+       "label": "Lam Dong",
+       "zoom": "/img/papers/steam/terrains-02.pdf"
+      }
+     ],
+     "share": 1.0
+    },
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/steam/terrains-10.webp",
+       "aspect": 0.9976,
+       "label": "Bac Giang",
+       "zoom": "/img/papers/steam/terrains-10.pdf"
+      },
+      {
+       "src": "/img/papers/steam/terrains-11.webp",
+       "aspect": 0.9976,
+       "label": "Son La",
+       "zoom": "/img/papers/steam/terrains-11.pdf"
+      }
+     ],
+     "share": 0.6667
+    }
+   ]
+  }
+ },
+ "sparta-gemstone": {
+  "deployment": {
+   "width": 630,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/sparta-gemstone/deployment-00.webp",
+       "aspect": 1.0058,
+       "label": null,
+       "zoom": "/img/papers/sparta-gemstone/deployment-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "flow": {
+   "width": 320,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/sparta-gemstone/flow-00.webp",
+       "aspect": 0.5367,
+       "label": null,
+       "zoom": "/img/papers/sparta-gemstone/flow-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "terrains": {
+   "width": 624,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/sparta-gemstone/terrains-00.webp",
+       "aspect": 2.1233,
+       "label": null,
+       "zoom": "/img/papers/sparta-gemstone/terrains-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "phase2": {
+   "width": 630,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/sparta-gemstone/phase2-00.webp",
+       "aspect": 1.0051,
+       "label": null,
+       "zoom": "/img/papers/sparta-gemstone/phase2-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ },
+ "hsa": {
+  "solutions": {
+   "width": 682,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/hsa/solutions-00.webp",
+       "aspect": 0.9267,
+       "label": null,
+       "zoom": "/img/papers/hsa/solutions-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "model": {
+   "width": 640,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/hsa/model-00.webp",
+       "aspect": 1.0155,
+       "label": null,
+       "zoom": "/img/papers/hsa/model-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "loop": {
+   "width": 610,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/hsa/loop-00.webp",
+       "aspect": 1.0306,
+       "label": null,
+       "zoom": "/img/papers/hsa/loop-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "dataset": {
+   "width": 682,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/hsa/dataset-00.webp",
+       "aspect": 0.935,
+       "label": null,
+       "zoom": "/img/papers/hsa/dataset-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ },
+ "gla-cmfa": {
+  "result": {
+   "width": 681,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/gla-cmfa/result-00.webp",
+       "aspect": 1.0218,
+       "label": null,
+       "zoom": "/img/papers/gla-cmfa/result-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "regions": {
+   "width": 640,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/gla-cmfa/regions-00.webp",
+       "aspect": 1.0929,
+       "label": null,
+       "zoom": "/img/papers/gla-cmfa/regions-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "clusters": {
+   "width": 676,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/gla-cmfa/clusters-00.webp",
+       "aspect": 1.1207,
+       "label": null,
+       "zoom": "/img/papers/gla-cmfa/clusters-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  },
+  "map": {
+   "width": 681,
+   "rows": [
+    {
+     "label": null,
+     "panels": [
+      {
+       "src": "/img/papers/gla-cmfa/map-00.webp",
+       "aspect": 1.0536,
+       "label": null,
+       "zoom": "/img/papers/gla-cmfa/map-00-large.webp"
+      }
+     ],
+     "share": 1
+    }
+   ]
+  }
+ }
+}
