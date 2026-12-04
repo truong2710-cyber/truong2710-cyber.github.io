@@ -217,7 +217,7 @@ def figure_html(slug, name, caption, number):
         cells = ""
         for p in row["panels"]:
             sub_label = f'<span class="sub">{p["label"]}</span>' if p["label"] else ""
-            cells += (f'<div class="panel" style="flex:{p["aspect"]} 1 0"><a href="{p["zoom"]}" target="_blank" rel="noopener" title="Open full size">'
+            cells += (f'<div class="panel" style="flex:{p["aspect"] * 100:.2f} 1 0"><a href="{p["zoom"]}" target="_blank" rel="noopener" title="Open full size">'
                       f'<img src="{p["src"]}" alt="{alt}" loading="lazy" style="aspect-ratio:{p["aspect"]}"></a>{sub_label}</div>')
         share = row.get("share", 1)
         style = f' style="width:{share * 100:.2f}%"' if share < 1 else ""
