@@ -7,8 +7,12 @@ import html
 import os
 import pathlib
 import shutil
+import sys
 
 repo = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(repo / "tools"))
+from details import DETAILS  # noqa: E402
+
 tools, out = repo / "tools", repo / "site"
 for d in ("img", "cv", "publications", "assets/pdf"):
     (out / d).mkdir(parents=True, exist_ok=True)
@@ -174,6 +178,15 @@ for area, title, authors, venue, pic, paper, code in PUBS:
     body = (f'<body>{NAV}<main class="wrap paper"><h1>{title}</h1><p class="authors">{authors}</p><p class="venue">{venue}</p>'
             f'<div class="actions">{buttons}</div>'
             f'<figure><a href="/img/full/{pic}.jpg"><img src="/img/full/{pic}.jpg" alt="Figure from {title}"></a></figure>')
+    info = DETAILS[slug]
+    steps = "".join(f"<li>{step}</li>" for step in info["method"])
+    body += f'<h2>The problem</h2><p>{info["problem"]}</p><h2>How it works</h2><ul>{steps}</ul><h2>Results</h2><p>{info["results"]}</p>'
+    if info["table"]:
+        first, *others = info["table"]
+        cells = "".join(f"<th>{c}</th>" for c in first)
+        lines = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in others)
+        body += f'<div class="scroll"><table><thead><tr>{cells}</tr></thead><tbody>{lines}</tbody></table></div>'
+    body += f'<p class="note">{info["note"]}</p>'
     if summary:
         body += f"<h2>Abstract</h2><p>{html.escape(summary)}</p>"
     if title in citations:
