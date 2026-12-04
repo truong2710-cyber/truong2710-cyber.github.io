@@ -52,8 +52,12 @@ PUBS = [
      f"{JNCA}, 2023", "node", "https://doi.org/10.1016/j.jnca.2022.103578", "https://github.com/truong2710-cyber/GLA-CMFA"),
 ]
 
-# Abstracts, keyed by title, from the BibTeX file kept in tools/.
-abstracts = {}
+# Address of each paper's own page, keyed by figure name.
+SLUGS = {"JAPC": "japc", "grounding_dino": "prompt-adaptation", "moe": "scene-adaptive-detection", "steam": "steam",
+         "sparta_gemstone": "sparta-gemstone", "hsa": "hsa", "node": "gla-cmfa"}
+
+# Abstracts and citations, keyed by title, from the BibTeX file kept in tools/.
+abstracts, citations = {}, {}
 for entry in (tools / "papers.bib").read_text().split("\n@"):
     fields = {}
     for line in entry.splitlines():
@@ -62,10 +66,15 @@ for entry in (tools / "papers.bib").read_text().split("\n@"):
             fields[key.strip()] = value.strip().rstrip(",").strip("{}")
     if "abstract" in fields:
         abstracts[fields.get("title")] = fields["abstract"]
+    if "title" in fields:
+        skip = ("abstract", "selected", "preview", "page ")
+        kept = [line for line in entry.strip().lstrip("@").splitlines() if not line.startswith(skip)]
+        citations[fields["title"]] = "@" + "\n".join(kept)
 
 pubs = ""
 for area, title, authors, venue, pic, paper, code in PUBS:
-    links = f'<a href="{paper}" aria-label="Paper: {title}">Paper</a>'
+    links = f'<a href="/papers/{SLUGS[pic]}/" aria-label="Project page: {title}">Project page</a>'
+    links += f'<a href="{paper}" aria-label="Paper: {title}">Paper</a>'
     if code:
         links += f'<a href="{code}" aria-label="Code: {title}">Code</a>'
     abstract = f"<details><summary>Abstract</summary><p>{html.escape(abstracts[title])}</p></details>" if title in abstracts else ""
@@ -148,3 +157,28 @@ for name in ("cv", "publications"):
 (out / ".nojekyll").write_text("")
 (out / "robots.txt").write_text("User-agent: *\nAllow: /\n")
 print("built", out, "| email link:", "yes" if email else "no")
+
+# One page per paper.
+NAV = ('<header><nav class="wrap" aria-label="Main"><strong><a href="/">Truong Q. Vu</a></strong>'
+       '<a href="/#about">About</a><a href="/#publications">Publications</a><a href="/#cv">CV</a><a href="/#contact">Contact</a></nav></header>')
+for area, title, authors, venue, pic, paper, code in PUBS:
+    slug, summary = SLUGS[pic], abstracts.get(title, "")
+    short = html.escape(summary[:155].rsplit(" ", 1)[0] + "…")
+    top = head
+    top = top.replace("<title>Truong Q. Vu: medical imaging and computer vision research</title>", f"<title>{html.escape(title)}</title>")
+    top = top.replace(f'content="{DESC}"', f'content="{short}"').replace('content="Truong Q. Vu"', f'content="{html.escape(title)}"')
+    top = top.replace(f'content="{SITE}/"', f'content="{SITE}/papers/{slug}/"').replace(f"{SITE}/img/portrait.jpg", f"{SITE}/img/full/{pic}.jpg")
+    buttons = f'<a class="btn primary" href="{paper}">Read the paper</a>'
+    if code:
+        buttons += f'<a class="btn" href="{code}">View the code</a>'
+    body = (f'<body>{NAV}<main class="wrap paper"><h1>{title}</h1><p class="authors">{authors}</p><p class="venue">{venue}</p>'
+            f'<div class="actions">{buttons}</div>'
+            f'<figure><a href="/img/full/{pic}.jpg"><img src="/img/full/{pic}.jpg" alt="Figure from {title}"></a></figure>')
+    if summary:
+        body += f"<h2>Abstract</h2><p>{html.escape(summary)}</p>"
+    if title in citations:
+        body += f"<h2>Citation</h2><pre><code>{html.escape(citations[title])}</code></pre>"
+    body += '<p><a href="/#publications">All publications</a></p></main></body></html>'
+    (out / "papers" / slug).mkdir(parents=True, exist_ok=True)
+    (out / "papers" / slug / "index.html").write_text(top + body)
+print("paper pages:", len(PUBS))
