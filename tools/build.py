@@ -1,0 +1,150 @@
+"""Build the website into site/. Run from anywhere: python tools/build.py
+
+Set CONTACT_EMAIL to show an email link; it is remembered in tools/contact.txt.
+"""
+
+import html
+import os
+import pathlib
+import shutil
+
+repo = pathlib.Path(__file__).resolve().parent.parent
+tools, out = repo / "tools", repo / "site"
+for d in ("img", "cv", "publications", "assets/pdf"):
+    (out / d).mkdir(parents=True, exist_ok=True)
+shutil.copy(tools / "style.css", out / "style.css")
+shutil.copy(tools / "app.js", out / "app.js")
+
+saved = tools / "contact.txt"
+email = os.environ.get("CONTACT_EMAIL", "").strip()
+if email:
+    saved.write_text(email)
+elif saved.exists():
+    email = saved.read_text().strip()
+
+JNCA = "Journal of Network and Computer Applications"
+ME = "<strong>Truong Q. Vu</strong>"
+
+# area, title, authors, venue, image, paper url, code url
+PUBS = [
+    ("med", "Attention-Based Prototype Calibration for Multi-Rater Few-Shot Medical Image Segmentation",
+     f"{ME}, Minh Khoi Ho, Yutong Xie", "MICCAI 2026", "JAPC",
+     "https://papers.miccai.org/miccai-2026/paper/3792_paper.pdf", "https://github.com/truong2710-cyber/JAPC"),
+    ("cv", "Low-Rank Prompt Adaptation for Open-Vocabulary Object Detection",
+     f"Zekun Zhang*, {ME}*, Minh Hoai (* equal contribution)", "ICCV 2025 Workshop", "grounding_dino",
+     "https://openaccess.thecvf.com/content/ICCV2025W/MMFM/papers/Zhang_Low-Rank_Prompt_Adaptation_for_Open-Vocabulary_Object_Detection_ICCVW_2025_paper.pdf",
+     "https://github.com/cvlab-stonybrook/PromptAdaptOVD"),
+    ("cv", "Efficiency-preserving Scene-adaptive Object Detection",
+     f"Zekun Zhang, {ME}, Minh Hoai", "BMVC 2024", "moe",
+     "https://bmva-archive.org.uk/bmvc/2024/papers/Paper_14/paper.pdf",
+     "https://github.com/cvlab-stonybrook/scenes100/tree/main/moe"),
+    ("wsn", "STEAM: Securing the connections in wireless sensor networks with varying target priority",
+     f"{ME}, Minh T. Trinh, Hien Q. Ta, Hanh T. Nguyen, Binh T.T. Huynh", "Computer Networks, 277, 112024, 2026", "steam",
+     "https://doi.org/10.1016/j.comnet.2026.112024", None),
+    ("wsn", "SPARTA-GEMSTONE: A two-phase approach for efficient node placement in 3D WSNs under Q-Coverage and Q-Connectivity constraints",
+     f"{ME}, The Minh Trinh, Thi Hanh Nguyen, Van Chien Trinh, Thi Thanh Binh Huynh, Xuan Thang Nguyen, Cong Phap Huynh",
+     f"{JNCA}, 239, 104175, 2025", "sparta_gemstone", "https://doi.org/10.1016/j.jnca.2025.104175", None),
+    ("wsn", "Striking the perfect balance: Multi-objective optimization for minimizing deployment cost and maximizing coverage with Harmony Search",
+     f"{ME}, Phuc Tan Nguyen, Thi Hanh Nguyen, Thi Thanh Binh Huynh, Van Chien Trinh, Mikael Gidlund",
+     f"{JNCA}, 232, 104006, 2024", "hsa", "https://doi.org/10.1016/j.jnca.2024.104006", None),
+    ("wsn", "Node placement optimization under Q-Coverage and Q-Connectivity constraints in wireless sensor networks",
+     f"Thi Hanh Nguyen, Thi Thanh Binh Huynh, {ME}, Phuc Tan Nguyen, Cong Phap Huynh",
+     f"{JNCA}, 212, 103578, 2023", "node", "https://doi.org/10.1016/j.jnca.2022.103578", None),
+]
+
+# Abstracts, keyed by title, from the BibTeX file kept in tools/.
+abstracts = {}
+for entry in (tools / "papers.bib").read_text().split("\n@"):
+    fields = {}
+    for line in entry.splitlines():
+        key, sep, value = line.partition("=")
+        if sep:
+            fields[key.strip()] = value.strip().rstrip(",").strip("{}")
+    if "abstract" in fields:
+        abstracts[fields.get("title")] = fields["abstract"]
+
+pubs = ""
+for area, title, authors, venue, pic, paper, code in PUBS:
+    links = f'<a href="{paper}" aria-label="Paper: {title}">Paper</a>'
+    if code:
+        links += f'<a href="{code}" aria-label="Code: {title}">Code</a>'
+    abstract = f"<details><summary>Abstract</summary><p>{html.escape(abstracts[title])}</p></details>" if title in abstracts else ""
+    pubs += (f'<article class="pub" data-area="{area}"><img src="/img/{pic}.jpg" alt="Figure from {title}" loading="lazy">'
+             f'<div><h3>{title}</h3><p class="authors">{authors}</p><p class="venue">{venue}</p>'
+             f'<div class="links">{links}</div>{abstract}</div></article>\n')
+
+
+def rows(items):
+    return "".join(f'<div class="row"><time>{when}</time><div><h3>{what}</h3>{body}</div></div>' for when, what, body in items)
+
+
+experience = rows([
+    ("Nov 2025 – Aug 2026", "Visiting Researcher, MBZUAI", "<p>Medical AI research, supervised by Assistant Professor Yutong Xie.</p>"),
+    ("Apr 2025 – Jun 2025", "AI Resident, Qualcomm AI Research", "<p>Continued the work on low-rank prompt adaptation for open-vocabulary detection, published at an ICCV 2025 workshop. Supervised by Prof. Minh Hoai Nguyen.</p>"),
+    ("Feb 2023 – Mar 2025", "AI Resident, VinAI Research", "<ul><li>Scene-adaptive object detection for multi-camera video, with a 4.65 mAP improvement (BMVC 2024, oral).</li><li>Low-rank prompt adaptation for open-vocabulary detection.</li><li>Detection and OCR pipeline for obscured license plates.</li></ul>"),
+    ("Oct 2020 – present", "Member, MSO Lab, HUST", "<p>Coverage and connectivity optimization in wireless sensor networks, and mentoring new members. Supervised by Assoc. Prof. Thi Thanh Binh Huynh.</p>"),
+    ("Aug 2022 – Feb 2023", "AI Engineer Intern, FPT Software", "<p>Built a Rasa chatbot for the IT helpdesk.</p>"),
+])
+education = rows([
+    ("2026 – present", "Institut Polytechnique de Paris", "<p>Master’s in Data and Artificial Intelligence (M1), PhD Track. Palaiseau, France.</p>"),
+    ("2019 – 2023", "Hanoi University of Science and Technology", "<p>Bachelor’s in Computer Science, Talented Program. GPA 3.90/4.0, ranked first in the program.</p>"),
+])
+awards = rows([
+    ("2024", "Best Applied Rotation Project, Q2", "<p>VinAI Research</p>"),
+    ("2024", "Third prize, AI Hackathon: Face Analysis Challenge", "<p>Pixta Vietnam</p>"),
+    ("2024", "IELTS Academic 8.0", "<p>British Council</p>"),
+    ("2023", "First prize, SoICT Hackathon, Tiki Track", ""),
+    ("2023", "Best Presentation Award, graduation thesis", "<p>Optimization committee, HUST</p>"),
+    ("2022", "Consolation Prize, SoICT Student Research Conference", ""),
+    ("2020, 2023", "Sumitomo Sponsor Scholarship", "<p>Awarded twice at HUST</p>"),
+    ("2021 – 2022", "Study Encouragement Scholarship", "<p>Awarded three times at HUST</p>"),
+    ("2019", "Top 6, National High School Exam", "<p>Math, physics and English combination</p>"),
+])
+skills = rows([("Programming", "Python, C/C++, Java, SQL, LaTeX", ""), ("Languages", "Vietnamese, English", "")])
+
+contact = [("Email", "mailto:" + html.escape(email))] if email else []
+contact += [("GitHub", "https://github.com/truong2710-cyber"),
+            ("LinkedIn", "https://www.linkedin.com/in/truongvu2710/"),
+            ("Google Scholar", "https://scholar.google.com/citations?user=5LC4Lm0AAAAJ")]
+links = "".join(f'<a href="{url}">{name}</a>' for name, url in contact)
+
+SITE = "https://truong2710-cyber.github.io"
+DESC = "Truong Q. Vu is a Data and AI master’s student at Institut Polytechnique de Paris researching medical image segmentation and computer vision."
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1930'/%3E"
+        "%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f2b134' stroke-width='4'/%3E%3C/svg%3E")
+head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truong Q. Vu: medical imaging and computer vision research</title><meta name="description" content="{DESC}">
+<meta property="og:title" content="Truong Q. Vu"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/portrait.jpg">
+<link rel="icon" href="{ICON}"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>"""
+
+page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truong Q. Vu</strong><a href="#about">About</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
+<main class="wrap"><div class="hero"><div><h1>Truong<br>Q. Vu</h1>
+<p class="lead">I study how segmentation and detection models can adapt when labels are scarce and experts disagree.</p>
+<div class="actions"><a class="btn primary" href="#publications">Read my research</a><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></div></div>
+<figure class="viewer"><canvas id="scan" role="img" aria-label="Synthetic scan with three outlines of one structure and their average"></canvas>
+<div class="controls"><button data-layer="0" aria-pressed="true" style="--c:#6f8bff"><i></i>Rater 1</button><button data-layer="1" aria-pressed="true" style="--c:#ff5f9e"><i></i>Rater 2</button><button data-layer="2" aria-pressed="true" style="--c:#2fd0bd"><i></i>Rater 3</button><button data-layer="3" aria-pressed="true" style="--c:#f2b134"><i></i>Average</button></div>
+<figcaption><p>Three raters, one structure, three outlines. Move across the image to change how much they disagree. Synthetic illustration, not patient data or model output.</p></figcaption></figure></div>
+<section id="about"><h2>About</h2><div class="about"><img src="/img/portrait.jpg" alt="Portrait of Truong Q. Vu" width="414" height="547"><div>
+<p>I am pursuing a master’s in Data and AI (PhD Track) at Institut Polytechnique de Paris. My research focuses on medical imaging, especially multi-rater few-shot segmentation.</p>
+<p>I was a visiting researcher at Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) with Assistant Professor Yutong Xie. Before that, I was an AI Resident at VinAI Research and Qualcomm AI Research, working on efficient object detection with Prof. Minh Hoai Nguyen.</p>
+<p>I received my bachelor’s degree in Computer Science from the Talented Program at Hanoi University of Science and Technology in 2023, ranked first with a GPA of 3.9/4.0.</p></div></div>
+<div class="areas"><div style="--c:var(--r2)"><h3>Medical image analysis</h3><p>Few-shot segmentation that respects how individual raters differ.</p></div>
+<div style="--c:var(--r1)"><h3>Efficient object detection</h3><p>Scene adaptation and prompt tuning for open-vocabulary detectors.</p></div>
+<div style="--c:var(--r3)"><h3>Network optimization</h3><p>Heuristic and evolutionary algorithms for wireless sensor networks.</p></div></div></section>
+<section id="publications"><h2>Publications</h2><div class="filters" role="group" aria-label="Filter publications"><button data-filter="all" aria-pressed="true">All</button><button data-filter="med" aria-pressed="false">Medical imaging</button><button data-filter="cv" aria-pressed="false">Object detection</button><button data-filter="wsn" aria-pressed="false">Sensor networks</button></div>
+{pubs}</section>
+<section id="cv"><h2>Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
+<h2 class="sub">Skills</h2>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
+<footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration. References are available on request.</p><div class="links">{links}</div></div></footer>
+<script src="/app.js"></script></body></html>"""
+(out / "index.html").write_text(page)
+
+for name in ("cv", "publications"):
+    (out / name / "index.html").write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0;url=/#{name}"><a href="/#{name}">Continue</a>')
+(out / "404.html").write_text(head + '<body><main class="wrap" style="padding:5rem 0"><h1>Page not found</h1><p class="lead"><a href="/">Go to the home page</a></p></main></body></html>')
+(out / ".nojekyll").write_text("")
+(out / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+print("built", out, "| email link:", "yes" if email else "no")
