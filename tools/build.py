@@ -3,6 +3,7 @@
 Set CONTACT_EMAIL to show an email link; it is remembered in tools/contact.txt.
 """
 
+import hashlib
 import html
 import os
 import pathlib
@@ -18,6 +19,9 @@ for d in ("img", "cv", "publications", "assets/pdf"):
     (out / d).mkdir(parents=True, exist_ok=True)
 shutil.copy(tools / "style.css", out / "style.css")
 shutil.copy(tools / "app.js", out / "app.js")
+shutil.copy(tools / "paper.js", out / "paper.js")
+# Version tags make browsers fetch new CSS and JS after every change.
+VER = {n: hashlib.sha1((out / n).read_bytes()).hexdigest()[:8] for n in ("style.css", "app.js", "paper.js")}
 
 saved = tools / "contact.txt"
 email = os.environ.get("CONTACT_EMAIL", "").strip()
@@ -131,7 +135,7 @@ head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/portrait.jpg">
 <link rel="icon" href="{ICON}"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"></head>"""
+<link rel="stylesheet" href="/style.css?v={VER['style.css']}"></head>"""
 
 page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truong Q. Vu</strong><a href="#about">About</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
 <main class="wrap"><div class="hero"><div><h1>Truong<br>Q. Vu</h1>
@@ -152,7 +156,7 @@ page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truo
 <section id="cv"><h2>Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
 <h2 class="sub">Skills</h2>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
 <footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration.</p><div class="links">{links}</div></div></footer>
-<script src="/app.js"></script></body></html>"""
+<script src="/app.js?v={VER['app.js']}"></script></body></html>"""
 (out / "index.html").write_text(page)
 
 for name in ("cv", "publications"):
@@ -163,35 +167,103 @@ for name in ("cv", "publications"):
 print("built", out, "| email link:", "yes" if email else "no")
 
 # One page per paper.
+ICONS = {
+    "paper": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "cite": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+}
+AREA = {"med": "Medical imaging", "cv": "Object detection", "wsn": "Sensor networks"}
 NAV = ('<header><nav class="wrap" aria-label="Main"><strong><a href="/">Truong Q. Vu</a></strong>'
        '<a href="/#about">About</a><a href="/#publications">Publications</a><a href="/#cv">CV</a><a href="/#contact">Contact</a></nav></header>')
-for area, title, authors, venue, pic, paper, code in PUBS:
-    slug, summary = SLUGS[pic], abstracts.get(title, "")
-    short = html.escape(summary[:155].rsplit(" ", 1)[0] + "…")
-    top = head
-    top = top.replace("<title>Truong Q. Vu: medical imaging and computer vision research</title>", f"<title>{html.escape(title)}</title>")
+fig_out = out / "img" / "papers"
+if fig_out.exists():
+    shutil.rmtree(fig_out)
+
+
+def cell(text, tag):
+    if text.startswith("**"):
+        return f'<{tag} class="best">{text[2:]}</{tag}>'
+    return f"<{tag}>{text}</{tag}>"
+
+
+def table_html(t, number):
+    width = len(t["head"])
+    head = "".join(f'<th scope="col">{h}</th>' for h in t["head"])
+    body = ""
+    for kind, cells in t["rows"]:
+        if kind == "group":
+            body += f'<tr class="group"><th colspan="{width}" scope="colgroup">{cells}</th></tr>'
+            continue
+        first = f'<th scope="row">{cells[0]}</th>'
+        body += f'<tr class="{kind}">{first}' + "".join(cell(c, "td") for c in cells[1:]) + "</tr>"
+    center = " center" if t.get("center") else ""
+    return (f'<figure class="table{center}"><figcaption><b>Table {number}.</b> {t["caption"]}</figcaption>'
+            f'<div class="scroll" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></figure>')
+
+
+def figure_html(slug, name, caption, number):
+    src = f"/img/papers/{slug}/{name}.jpg"
+    return (f'<figure class="fig"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{html.escape(caption)}" loading="lazy"></a>'
+            f'<figcaption><b>Figure {number}.</b> {caption}</figcaption></figure>')
+
+
+def author_list(raw, marks):
+    names = [a.strip() for a in raw.replace("(* equal contribution)", "").split(",")]
+    if not marks:
+        return ", ".join(names)
+    return ", ".join(f"{n}<sup>{m}</sup>" for n, m in zip(names, marks))
+
+
+for index, (area, title, authors, venue, pic, paper, code) in enumerate(PUBS):
+    slug, summary, info = SLUGS[pic], abstracts.get(title, ""), DETAILS[SLUGS[pic]]
+    shutil.copytree(tools / "figures" / slug, fig_out / slug)
+    short = html.escape(info["tldr"])
+    top = head.replace("<title>Truong Q. Vu: medical imaging and computer vision research</title>", f"<title>{html.escape(title)}</title>")
     top = top.replace(f'content="{DESC}"', f'content="{short}"').replace('content="Truong Q. Vu"', f'content="{html.escape(title)}"')
-    top = top.replace(f'content="{SITE}/"', f'content="{SITE}/papers/{slug}/"').replace(f"{SITE}/img/portrait.jpg", f"{SITE}/img/full/{pic}.jpg")
-    buttons = f'<a class="btn primary" href="{paper}">Read the paper</a>'
+    top = top.replace(f'content="{SITE}/"', f'content="{SITE}/papers/{slug}/"')
+    top = top.replace(f"{SITE}/img/portrait.jpg", f"{SITE}/img/papers/{slug}/{info['teaser'][0]}.jpg")
+
+    affil = "".join(f"<span><sup>{i}</sup>{a}</span>" for i, a in enumerate(info["affiliations"], 1))
+    equal = '<p class="equal">* Equal contribution</p>' if "*" in authors else ""
+    buttons = f'<a class="pill" href="{paper}">{ICONS["paper"]}Paper</a>'
     if code:
-        buttons += f'<a class="btn" href="{code}">View the code</a>'
-    body = (f'<body>{NAV}<main class="wrap paper"><h1>{title}</h1><p class="authors">{authors}</p><p class="venue">{venue}</p>'
-            f'<div class="actions">{buttons}</div>'
-            f'<figure><a href="/img/full/{pic}.jpg"><img src="/img/full/{pic}.jpg" alt="Figure from {title}"></a></figure>')
-    info = DETAILS[slug]
-    steps = "".join(f"<li>{step}</li>" for step in info["method"])
-    body += f'<h2>The problem</h2><p>{info["problem"]}</p><h2>How it works</h2><ul>{steps}</ul><h2>Results</h2><p>{info["results"]}</p>'
-    if info["table"]:
-        first, *others = info["table"]
-        cells = "".join(f"<th>{c}</th>" for c in first)
-        lines = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in others)
-        body += f'<div class="scroll"><table><thead><tr>{cells}</tr></thead><tbody>{lines}</tbody></table></div>'
-    body += f'<p class="note">{info["note"]}</p>'
-    if summary:
-        body += f"<h2>Abstract</h2><p>{html.escape(summary)}</p>"
+        buttons += f'<a class="pill" href="{code}">{ICONS["code"]}Code</a>'
+    buttons += f'<a class="pill" href="#citation">{ICONS["cite"]}BibTeX</a>'
+
+    number = 1
+    teaser = figure_html(slug, *info["teaser"], number)
+    steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in info["method"])
+    tables = "".join(table_html(t, i) for i, t in enumerate(info["tables"], 1))
+    figs = ""
+    for name, caption in info["figures"]:
+        number += 1
+        figs += figure_html(slug, name, caption, number)
+
+    prev_pub, next_pub = PUBS[index - 1], PUBS[(index + 1) % len(PUBS)]
+    pager = (f'<nav class="pager" aria-label="Other papers"><a href="/papers/{SLUGS[prev_pub[4]]}/"><small>Previous paper</small>{prev_pub[1]}</a>'
+             f'<a href="/papers/{SLUGS[next_pub[4]]}/"><small>Next paper</small>{next_pub[1]}</a></nav>')
+    cite = ""
     if title in citations:
-        body += f"<h2>Citation</h2><pre><code>{html.escape(citations[title])}</code></pre>"
-    body += '<p><a href="/#publications">All publications</a></p></main></body></html>'
+        cite = (f'<section id="citation"><h2>Citation</h2><div class="bib"><button type="button" class="copy" data-copy="bib">Copy</button>'
+                f'<pre id="bib"><code>{html.escape(citations[title])}</code></pre></div></section>')
+
+    body = f"""<body class="paper-page area-{area}">{NAV}
+<main><div class="ph wrap"><a class="back" href="/#publications">All publications</a>
+<p class="venue-chip"><span>{venue}</span><span>{AREA[area]}</span></p>
+<h1>{title}</h1><p class="who">{author_list(authors, info["author_affil"])}</p>
+<p class="affil">{affil}</p>{equal}<div class="pills">{buttons}</div></div>
+<div class="wrap narrow"><p class="tldr"><b>In short.</b> {info["tldr"]}</p></div>
+<div class="wrap wide">{teaser}</div>
+<div class="wrap narrow">
+<section><h2>Abstract</h2><p>{html.escape(summary)}</p></section>
+<section><h2>The problem</h2><p>{info["problem"]}</p></section>
+<section><h2>How it works</h2><ol class="steps">{steps}</ol></section>
+<section><h2>Results</h2><p>{info["results_text"]}</p></section></div>
+<div class="wrap wide">{tables}{figs}</div>
+<div class="wrap narrow"><section><h2>Limitations and notes</h2><p>{info["limitations"]}</p></section>{cite}</div>
+<div class="wrap wide">{pager}</div></main>
+<footer class="slim"><div class="wrap"><p><a href="/">Truong Q. Vu</a>. Figures and tables are from the paper.</p></div></footer>
+<script src="/paper.js?v={VER['paper.js']}"></script></body></html>"""
     (out / "papers" / slug).mkdir(parents=True, exist_ok=True)
     (out / "papers" / slug / "index.html").write_text(top + body)
 print("paper pages:", len(PUBS))
