@@ -9,6 +9,7 @@
   let button;
   const apply = (theme) => {
     root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b1120" : "#eef1f4");
     if (button) button.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
     if (button) button.title = button.getAttribute("aria-label");
   };

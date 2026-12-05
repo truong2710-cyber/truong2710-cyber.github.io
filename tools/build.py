@@ -93,7 +93,7 @@ for area, title, authors, venue, pic, paper, code in PUBS:
 
 
 def rows(items):
-    return "".join(f'<div class="row"><time>{when}</time><div><h3>{what}</h3>{body}</div></div>' for when, what, body in items)
+    return "".join(f'<div class="row"><time>{when}</time><div><h4>{what}</h4>{body}</div></div>' for when, what, body in items)
 
 
 experience = rows([
@@ -134,6 +134,7 @@ head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <title>Truong Q. Vu: medical imaging and computer vision research</title><meta name="description" content="{DESC}">
 <meta property="og:title" content="Truong Q. Vu"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eef1f4">
 <link rel="icon" href="{ICON}"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={VER['style.css']}">
@@ -144,8 +145,8 @@ layers = "".join(f'<img src="/img/hero/{n}.webp" alt="" data-name="{n}">' for n 
 layers += '<img src="/img/hero/disagreement.webp" alt="" data-name="disagreement" hidden>'
 buttons = "".join(f'<button type="button" data-layer="rater{i}" aria-pressed="true" aria-label="Rater {i}" style="--c:{c}"><i></i>R{i}</button>' for i, c in enumerate(COLORS, 1))
 
-page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truong Q. Vu</strong><a href="#about">About</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
-<main class="wrap"><div class="hero"><div><h1>Truong<br>Q. Vu</h1>
+page = head + f"""<body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><strong>Truong Q. Vu</strong><a href="#about">About</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
+<main class="wrap" id="main"><div class="hero"><div><h1>Truong<br>Q. Vu</h1>
 <p class="lead">I study how segmentation and detection models can adapt when labels are scarce and experts disagree.</p>
 <div class="actions"><a class="btn primary" href="#publications">Read my research</a><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></div></div>
 <figure class="viewer"><div class="scan" role="img" aria-label="Brain MRI slice with outlines drawn by seven expert raters and their majority vote"><img src="/img/hero/scan.webp" alt="" width="720" height="720">{layers}</div>
@@ -160,9 +161,9 @@ page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truo
 <div style="--c:var(--r3)"><h3>Network optimization</h3><p>Heuristic and evolutionary algorithms for wireless sensor networks.</p></div></div></section>
 <section id="publications"><h2>Publications</h2><div class="filters" role="group" aria-label="Filter publications"><button data-filter="all" aria-pressed="true">All</button><button data-filter="med" aria-pressed="false">Medical imaging</button><button data-filter="cv" aria-pressed="false">Object detection</button><button data-filter="wsn" aria-pressed="false">Sensor networks</button></div>
 {pubs}</section>
-<section id="cv"><h2>CV</h2><h2 class="sub first">Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
-<h2 class="sub">Skills</h2>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
-<footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration.</p><div class="links">{links}</div></div></footer>
+<section id="cv"><h2>CV</h2><h3 class="sub first">Experience</h3>{experience}<h3 class="sub">Education</h3>{education}<h3 class="sub">Awards and certificates</h3>{awards}
+<h3 class="sub">Skills</h3>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p>I’m happy to talk about research and collaboration.</p><div class="links">{links}</div></div></footer>
 <script src="/app.js?v={VER['app.js']}"></script></body></html>"""
 (out / "index.html").write_text(page)
 
@@ -180,7 +181,7 @@ ICONS = {
     "cite": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
 }
 AREA = {"med": "Medical imaging", "cv": "Object detection", "wsn": "Sensor networks"}
-NAV = ('<header><nav class="wrap" aria-label="Main"><strong><a href="/">Truong Q. Vu</a></strong>'
+NAV = ('<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><strong><a href="/">Truong Q. Vu</a></strong>'
        '<a href="/#about">About</a><a href="/#publications">Publications</a><a href="/#cv">CV</a><a href="/#contact">Contact</a></nav></header>')
 import json  # noqa: E402
 
@@ -276,7 +277,7 @@ for index, (area, title, authors, venue, pic, paper, code) in enumerate(PUBS):
                 f'<pre id="bib"><code>{html.escape(citations[title])}</code></pre></div></section>')
 
     body = f"""<body class="paper-page area-{area}">{NAV}
-<main><div class="ph wrap"><a class="back" href="/#publications">All publications</a>
+<main id="main"><div class="ph wrap"><a class="back" href="/#publications">All publications</a>
 <p class="venue-chip"><span>{venue}</span><span>{AREA[area]}</span></p>
 <h1>{title}</h1><p class="who">{author_list(authors, info["author_affil"])}</p>
 <p class="affil">{affil}</p>{equal}<div class="pills">{buttons}</div></div>

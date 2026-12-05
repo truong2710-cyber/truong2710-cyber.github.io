@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px
 nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;padding:.85rem 0;font-family:var(--display)}
 nav strong{margin-right:auto;font-size:1.15rem}
 nav a{text-decoration:none}
-h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;text-wrap:balance}
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:4rem 0 5rem}
 h1{font-size:clamp(3rem,7.5vw,5.8rem);font-weight:800;letter-spacing:-.03em;line-height:.95}
 .lead{font-size:1.35rem;margin:1.75rem 0;max-width:34ch}
@@ -29,11 +29,12 @@ h1{font-size:clamp(3rem,7.5vw,5.8rem);font-weight:800;letter-spacing:-.03em;line
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
 .controls button{font:500 .95rem var(--display);color:inherit;background:none;border:1px solid #3a4a6b;border-radius:99px;padding:.35rem .8rem;cursor:pointer;display:flex;gap:.45rem;align-items:center}
 .controls i{width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
-.controls button[aria-pressed=false]{opacity:.45}
+.controls button[aria-pressed=false]{color:#aebbd3;border-style:dashed}
+.controls button[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
 .viewer p{font-size:.92rem;margin-top:.75rem;color:#aebbd3}
 section{padding:4.5rem 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:2rem;letter-spacing:-.02em}
-h3{font-size:1.3rem}
+h3,h4{font-size:1.3rem}
 .about{display:grid;grid-template-columns:300px 1fr;gap:3.5rem;align-items:start}
 .about img{width:100%;height:auto;border-radius:12px}
 .about p{max-width:64ch;margin-bottom:1.1rem}
@@ -56,7 +57,7 @@ details p{margin-top:.6rem;max-width:72ch;font-size:1rem}
 .row time{font:500 1rem var(--display);color:var(--muted)}
 .row p,.row ul{max-width:68ch}
 .row ul{padding-left:1.1rem}
-h2.sub{font-size:1.7rem;margin:3.5rem 0 .5rem}
+h3.sub{font-size:1.7rem;margin:3.5rem 0 .5rem}
 footer{background:var(--film);color:#dfe6f3;padding:4.5rem 0}
 footer p{max-width:50ch;margin-bottom:1.5rem}
 footer .links{font-size:1.15rem}
@@ -170,7 +171,7 @@ footer.slim{padding:2rem 0;font-size:.95rem}
 .vb-close svg{width:1.3rem;height:1.3rem}.vb-nav svg{width:1.6rem;height:1.6rem}
 .viewer-box:focus{outline:none}
 .row .loc{color:var(--muted);font-style:italic}
-h2.sub.first{margin-top:0}
+h3.sub.first{margin-top:0}
 /* Dark theme (set by theme.js) */
 :root[data-theme=dark]{--paper:#0b1120;--ink:#e6ecf7;--muted:#a3b0c9;--line:#27334d;--film:#141d33;--r1:#8aa2ff;--r2:#ff7fb0;--r3:#3fd0bf;
 --card:#121a2d;--soft:#18223a;--faint:#151e33;--rule:#263250;color-scheme:dark}
@@ -187,3 +188,21 @@ h2.sub.first{margin-top:0}
 .theme-toggle .sun,:root[data-theme=dark] .theme-toggle .moon{display:none}
 :root[data-theme=dark] .theme-toggle .sun{display:block}
 @media(max-width:860px){nav strong{width:auto;flex-basis:calc(100% - 4rem)}.theme-toggle{order:-1;margin-left:auto}nav strong{order:-2}}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:10;padding:.7rem 1rem;border-radius:6px;background:var(--ink);color:var(--paper);font:600 1rem var(--display)}
+.skip:focus{top:.6rem}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--r2);text-decoration-thickness:3px;text-underline-offset:.35em}
+/* Touch screens: every control is at least 44px tall. */
+@media(max-width:860px),(pointer:coarse){
+nav a,.links a,summary,.back{min-height:44px;min-width:44px;line-height:44px}
+nav a,.links a,.back{display:inline-block}
+nav{row-gap:0;padding:.4rem 0}
+.controls button,.filters button,.pill,.btn{min-height:44px}
+.theme-toggle{width:44px;height:44px}
+.links{row-gap:0}}
+/* Narrow screens: name and theme button on one row, all four links on the next. */
+@media(max-width:860px){
+html{scroll-padding-top:7rem}
+nav{column-gap:clamp(.35rem,8vw - 1.25rem,1.5rem)}
+nav strong{flex-basis:calc(100% - 44px - clamp(.35rem,8vw - 1.25rem,1.5rem));min-width:0}}
+@media(max-width:860px){nav a{text-align:center}}
+@media(max-width:360px){nav a{font-size:.94rem}}
