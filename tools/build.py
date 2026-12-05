@@ -116,7 +116,7 @@ awards = rows([
     ("2022", "Consolation Prize, SoICT Student Research Conference", ""),
     ("2020, 2023", "Sumitomo Sponsor Scholarship", "<p>Awarded twice at HUST</p>"),
     ("2021 – 2022", "Study Encouragement Scholarship", "<p>Awarded three times at HUST</p>"),
-    ("2019", "Top 6, National High School Exam", "<p>Math, physics and English combination</p>"),
+    ("2019", "Top 6, National High School Exam", "<p>Math, Physics and English combination</p>"),
 ])
 skills = rows([("Programming", "Python, C/C++, Java, SQL, LaTeX", ""), ("Languages", "Vietnamese, English", "")])
 
