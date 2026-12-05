@@ -153,7 +153,7 @@ page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truo
 <div style="--c:var(--r3)"><h3>Network optimization</h3><p>Heuristic and evolutionary algorithms for wireless sensor networks.</p></div></div></section>
 <section id="publications"><h2>Publications</h2><div class="filters" role="group" aria-label="Filter publications"><button data-filter="all" aria-pressed="true">All</button><button data-filter="med" aria-pressed="false">Medical imaging</button><button data-filter="cv" aria-pressed="false">Object detection</button><button data-filter="wsn" aria-pressed="false">Sensor networks</button></div>
 {pubs}</section>
-<section id="cv"><h2>Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
+<section id="cv"><h2>CV</h2><h2 class="sub first">Experience</h2>{experience}<h2 class="sub">Education</h2>{education}<h2 class="sub">Awards and certificates</h2>{awards}
 <h2 class="sub">Skills</h2>{skills}<p><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></p></section></main>
 <footer id="contact"><div class="wrap"><h2>Get in touch</h2><p>I’m happy to talk about research and collaboration.</p><div class="links">{links}</div></div></footer>
 <script src="/app.js?v={VER['app.js']}"></script></body></html>"""

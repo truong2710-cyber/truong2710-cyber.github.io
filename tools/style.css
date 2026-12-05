@@ -39,7 +39,7 @@ h3{font-size:1.3rem}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .filters button{font:600 1rem var(--display);color:var(--ink);background:none;border:2px solid var(--line);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.pub{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem;padding:2rem 0;border-top:1px solid var(--line)}
 .pub[hidden]{display:none}
 .pub img{width:100%;height:160px;object-fit:contain;background:#fff;border-radius:8px;padding:.4rem}
 .venue{color:var(--muted);font-style:italic}
@@ -158,3 +158,4 @@ footer.slim{padding:2rem 0;font-size:.95rem}
 .vb-close svg{width:1.3rem;height:1.3rem}.vb-nav svg{width:1.6rem;height:1.6rem}
 .viewer-box:focus{outline:none}
 .row .loc{color:var(--muted);font-style:italic}
+h2.sub.first{margin-top:0}
