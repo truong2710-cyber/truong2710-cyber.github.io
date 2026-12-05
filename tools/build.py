@@ -20,8 +20,9 @@ for d in ("img", "cv", "publications", "assets/pdf"):
 shutil.copy(tools / "style.css", out / "style.css")
 shutil.copy(tools / "app.js", out / "app.js")
 shutil.copy(tools / "paper.js", out / "paper.js")
+shutil.copy(tools / "theme.js", out / "theme.js")
 # Version tags make browsers fetch new CSS and JS after every change.
-VER = {n: hashlib.sha1((out / n).read_bytes()).hexdigest()[:8] for n in ("style.css", "app.js", "paper.js")}
+VER = {n: hashlib.sha1((out / n).read_bytes()).hexdigest()[:8] for n in ("style.css", "app.js", "paper.js", "theme.js")}
 
 saved = tools / "contact.txt"
 email = os.environ.get("CONTACT_EMAIL", "").strip()
@@ -135,7 +136,8 @@ head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/portrait.jpg">
 <link rel="icon" href="{ICON}"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v={VER['style.css']}"></head>"""
+<link rel="stylesheet" href="/style.css?v={VER['style.css']}">
+<script src="/theme.js?v={VER['theme.js']}"></script></head>"""
 
 COLORS = ["#6f8bff", "#ff5f9e", "#2fd0bd", "#b18cff", "#ff8a4c", "#7ddc5a", "#4cc9ff"]  # same order as hero.py
 layers = "".join(f'<img src="/img/hero/{n}.webp" alt="" data-name="{n}">' for n in [f"rater{i}" for i in range(1, 8)] + ["majority"])
