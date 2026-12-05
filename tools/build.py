@@ -131,7 +131,7 @@ DESC = "Truong Q. Vu is a Data and AI master’s student at Institut Polytechniq
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1930'/%3E"
         "%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f2b134' stroke-width='4'/%3E%3C/svg%3E")
 head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Truong Q. Vu: medical imaging and computer vision research</title><meta name="description" content="{DESC}">
+<title>Truong Q. Vu</title><meta name="description" content="{DESC}">
 <meta property="og:title" content="Truong Q. Vu"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eef1f4">
@@ -247,7 +247,7 @@ def author_list(raw, marks):
 for index, (area, title, authors, venue, pic, paper, code) in enumerate(PUBS):
     slug, summary, info = SLUGS[pic], abstracts.get(title, ""), DETAILS[SLUGS[pic]]
     short = html.escape(info["tldr"])
-    top = head.replace("<title>Truong Q. Vu: medical imaging and computer vision research</title>", f"<title>{html.escape(title)}</title>")
+    top = head.replace("<title>Truong Q. Vu</title>", f"<title>{html.escape(title)}</title>")
     top = top.replace(f'content="{DESC}"', f'content="{short}"').replace('content="Truong Q. Vu"', f'content="{html.escape(title)}"')
     top = top.replace(f'content="{SITE}/"', f'content="{SITE}/papers/{slug}/"')
     top = top.replace(f"{SITE}/img/portrait.jpg", SITE + FIGS[slug][info["teaser"][0]]["rows"][0]["panels"][0]["src"])
