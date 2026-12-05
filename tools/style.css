@@ -206,3 +206,4 @@ nav{column-gap:clamp(.35rem,8vw - 1.25rem,1.5rem)}
 nav strong{flex-basis:calc(100% - 44px - clamp(.35rem,8vw - 1.25rem,1.5rem));min-width:0}}
 @media(max-width:860px){nav a{text-align:center}}
 @media(max-width:360px){nav a{font-size:.94rem}}
+.row ul+p,.row p+ul{margin-top:.45rem}
