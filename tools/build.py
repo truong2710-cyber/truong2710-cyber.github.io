@@ -226,7 +226,7 @@ def figure_html(slug, name, caption, number):
             sub_label = f'<span class="sub">{p["label"]}</span>' if p["label"] else ""
             pdf = f' data-pdf="{p["pdf"]}"' if p.get("pdf") else ""
             name = f'Figure {number}' + (f', {p["label"]}' if p["label"] else "")
-            cells += (f'<div class="panel" style="flex:{p["aspect"] * 100:.2f} 1 0"><a href="{p["zoom"]}" class="zoomable" data-name="{html.escape(name, quote=True)}"{pdf} aria-label="Enlarge {html.escape(name, quote=True)}">'
+            cells += (f'<div class="panel" style="flex:{p["aspect"] * 100:.2f} 1 0;--a:{p["aspect"]}"><a href="{p["zoom"]}" class="zoomable" data-name="{html.escape(name, quote=True)}"{pdf} aria-label="Enlarge {html.escape(name, quote=True)}">'
                       f'<img src="{p["src"]}" alt="{alt}" loading="lazy" style="aspect-ratio:{p["aspect"]}"></a>{sub_label}</div>')
         share = row.get("share", 1)
         style = f' style="width:{share * 100:.2f}%"' if share < 1 else ""

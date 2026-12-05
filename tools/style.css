@@ -139,7 +139,15 @@ footer.slim{padding:2rem 0;font-size:.95rem}
 .table.center th,.table.center td{text-align:center!important}
 .ph h1{overflow-wrap:break-word;hyphens:auto}
 .paper-page th.span{background:var(--card);vertical-align:middle;border-right:1px solid var(--rule)}
-@media(max-width:700px){.frame .prow{width:100%!important}.frame .prow.many{flex-wrap:wrap;row-gap:.8rem}.frame .prow.many{justify-content:center}.frame .prow.many .panel{flex:1 1 40%!important;max-width:calc(50% - .25rem)}}
+/* Phones: panels stack one per line. Comparison grids (with row labels) keep their columns and scroll sideways. */
+@media(max-width:700px){
+.frame:not(:has(.row-label)){display:flex;flex-direction:column;gap:1rem}
+.frame:not(:has(.row-label)) .prow{display:contents}
+.frame:not(:has(.row-label)) .panel{flex:none!important;width:100%;max-width:calc(340px * var(--a));margin-inline:auto}
+.frame:has(.row-label){overflow-x:auto}
+.frame:has(.row-label) :is(.prow,.row-label){width:620px!important}
+.frame .prow{gap:.4rem}
+.frame:has(.row-label)+figcaption .zoom-hint::before{content:"Swipe the figure sideways to see every column. "}}
 /* Figure viewer */
 .viewer-open{overflow:hidden}
 .viewer-box{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;display:none;flex-direction:column}

@@ -194,7 +194,7 @@ DETAILS = {
         "affiliations": ["Hanoi University of Science and Technology", "International University and Vietnam National University, Ho Chi Minh City", "PHENIKAA University"],
         "author_affil": ["1", "1", "2", "3", "1"],
         "tldr": "Connect every sensor target to the base station through as many independent, eavesdropping-resistant paths as its priority demands, using as few relay nodes as possible.",
-        "teaser": ("results", "Realistic 3D terrains from five Vietnamese provinces. Left: relay nodes needed. Right: running time. STEAM (red) needs far fewer relays than CMFA (green) and FCSA (blue) and runs much faster than CMFA."),
+        "teaser": ("results", "Realistic 3D terrains from five Vietnamese provinces. Left: relay nodes needed. Right: running time. STEAM (blue) needs far fewer relays than CMFA (orange) and FCSA (green) and runs much faster than CMFA."),
         "problem": "Important targets need more independent paths to the base station so the network survives node failures (Q-Connectivity). Wireless links can also be overheard, and a simple physical-layer defence is to keep hops short near sensitive targets. No earlier method handled per-target connectivity, secure distances and relay minimisation together in 3D.",
         "method": [
             ("Q-Secure Connectivity", "A new problem formulation: each target needs q node-disjoint paths, and hops inside its secure region must be shorter than the normal communication range."),
