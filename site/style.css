@@ -157,3 +157,4 @@ footer.slim{padding:2rem 0;font-size:.95rem}
 @media(max-width:700px){.vb-stage{padding:0 .5rem}.vb-nav{top:auto;bottom:.6rem;transform:none;width:2.6rem;height:2.6rem;font-size:2rem}.vb-caption{margin-bottom:3.6rem;font-size:.9rem}.vb-count{display:none}}
 .vb-close svg{width:1.3rem;height:1.3rem}.vb-nav svg{width:1.6rem;height:1.6rem}
 .viewer-box:focus{outline:none}
+.row .loc{color:var(--muted);font-style:italic}

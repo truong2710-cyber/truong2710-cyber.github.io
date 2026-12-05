@@ -103,8 +103,8 @@ experience = rows([
     ("Aug 2022 – Feb 2023", "AI Engineer Intern, FPT Software", "<p>Built a Rasa chatbot for the IT helpdesk.</p>"),
 ])
 education = rows([
-    ("2026 – present", "Institut Polytechnique de Paris", "<p>Master’s in Data and Artificial Intelligence (M1), PhD Track. Palaiseau, France.</p>"),
-    ("2019 – 2023", "Hanoi University of Science and Technology", "<p>Bachelor’s in Computer Science, Talented Program. GPA 3.90/4.0, ranked first in the program.</p>"),
+    ("2026 – present", "Institut Polytechnique de Paris", "<p>Master’s in Data and Artificial Intelligence (M1), PhD Track.</p><p class='loc'>Palaiseau, France</p>"),
+    ("2019 – 2023", "Hanoi University of Science and Technology", "<p>Bachelor’s in Computer Science, Talented Program. GPA 3.90/4.0, ranked first in the program.</p><p class='loc'>Hanoi, Vietnam</p>"),
 ])
 awards = rows([
     ("2024", "Best Applied Rotation Project, Q2", "<p>VinAI Research</p>"),
