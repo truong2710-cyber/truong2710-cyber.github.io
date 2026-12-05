@@ -21,7 +21,10 @@ h1{font-size:clamp(3rem,7.5vw,5.8rem);font-weight:800;letter-spacing:-.03em;line
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn.primary:hover{background:var(--r1);border-color:var(--r1)}
 .viewer{background:var(--film);color:#dfe6f3;border-radius:14px;padding:1rem;min-width:0}
-canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px;touch-action:pan-y}
+.scan{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#000}
+.scan img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
+.scan img[hidden]{display:none}
+.scan.focusing img[data-name]:not(.focus){opacity:.12}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
 .controls button{font:500 .95rem var(--display);color:inherit;background:none;border:1px solid #3a4a6b;border-radius:99px;padding:.35rem .8rem;cursor:pointer;display:flex;gap:.45rem;align-items:center}
 .controls i{width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}

@@ -137,13 +137,18 @@ head = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={VER['style.css']}"></head>"""
 
+COLORS = ["#6f8bff", "#ff5f9e", "#2fd0bd", "#b18cff", "#ff8a4c", "#7ddc5a", "#4cc9ff"]  # same order as hero.py
+layers = "".join(f'<img src="/img/hero/{n}.webp" alt="" data-name="{n}">' for n in [f"rater{i}" for i in range(1, 8)] + ["majority"])
+layers += '<img src="/img/hero/disagreement.webp" alt="" data-name="disagreement" hidden>'
+buttons = "".join(f'<button type="button" data-layer="rater{i}" aria-pressed="true" aria-label="Rater {i}" style="--c:{c}"><i></i>R{i}</button>' for i, c in enumerate(COLORS, 1))
+
 page = head + f"""<body><header><nav class="wrap" aria-label="Main"><strong>Truong Q. Vu</strong><a href="#about">About</a><a href="#publications">Publications</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
 <main class="wrap"><div class="hero"><div><h1>Truong<br>Q. Vu</h1>
 <p class="lead">I study how segmentation and detection models can adapt when labels are scarce and experts disagree.</p>
 <div class="actions"><a class="btn primary" href="#publications">Read my research</a><a class="btn" href="/assets/pdf/CV_Truong_Vu.pdf">Download CV</a></div></div>
-<figure class="viewer"><canvas id="scan" role="img" aria-label="Synthetic scan with three outlines of one structure and their average"></canvas>
-<div class="controls"><button data-layer="0" aria-pressed="true" style="--c:#6f8bff"><i></i>Rater 1</button><button data-layer="1" aria-pressed="true" style="--c:#ff5f9e"><i></i>Rater 2</button><button data-layer="2" aria-pressed="true" style="--c:#2fd0bd"><i></i>Rater 3</button><button data-layer="3" aria-pressed="true" style="--c:#f2b134"><i></i>Average</button></div>
-<figcaption><p>Three raters, one structure, three outlines. Move across the image to change how much they disagree. Synthetic illustration, not patient data or model output.</p></figcaption></figure></div>
+<figure class="viewer"><div class="scan" role="img" aria-label="Brain MRI slice with outlines drawn by seven expert raters and their majority vote"><img src="/img/hero/scan.webp" alt="" width="720" height="720">{layers}</div>
+<div class="controls">{buttons}<button type="button" data-layer="majority" aria-pressed="true" style="--c:#f2b134"><i></i>Majority</button><button type="button" data-layer="disagreement" aria-pressed="false" style="--c:#ff3d6e"><i></i>Disagreement</button></div>
+<figcaption><p>One brain MRI slice, outlined by seven experts (QUBIQ brain-growth data, from my MICCAI 2026 paper). Toggle raters, or show where they disagree.</p></figcaption></figure></div>
 <section id="about"><h2>About</h2><div class="about"><img src="/img/portrait.jpg" alt="Portrait of Truong Q. Vu" width="414" height="547"><div>
 <p>I am pursuing a master’s in Data and AI (PhD Track) at Institut Polytechnique de Paris. My research focuses on medical imaging, especially multi-rater few-shot segmentation.</p>
 <p>I was a visiting researcher at Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) with Assistant Professor Yutong Xie. Before that, I was an AI Resident at VinAI Research and Qualcomm AI Research, working on efficient object detection with Prof. Minh Hoai Nguyen.</p>
