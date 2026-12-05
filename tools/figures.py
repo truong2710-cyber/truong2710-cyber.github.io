@@ -187,13 +187,10 @@ def build():
                     px = round(width * info["aspect"] / total * DENSITY)
                     target = folder / f"{name}-{r}{c}.webp"
                     aspect = info["render"](px, target) or info["aspect"]
-                    zoom = info["vector"]
-                    if not zoom:
-                        big = folder / f"{name}-{r}{c}-large.webp"
-                        info["render"](min(round(px * ZOOM), 4200), big)
-                        zoom = f"/img/papers/{slug}/{big.name}"
-                    cells.append({"src": f"/img/papers/{slug}/{target.name}", "aspect": round(aspect, 4),
-                                  "label": p["label"], "zoom": zoom})
+                    big = folder / f"{name}-{r}{c}-large.webp"
+                    info["render"](min(round(px * ZOOM), 4200), big)
+                    cells.append({"src": f"/img/papers/{slug}/{target.name}", "aspect": round(aspect, 4), "label": p["label"],
+                                  "zoom": f"/img/papers/{slug}/{big.name}", "pdf": info["vector"]})
                 out_rows.append({"label": rw["label"], "panels": cells, "share": round(share, 4)})
             manifest[slug][name] = {"width": width, "rows": out_rows}
             size = sum(f.stat().st_size for f in folder.glob(f"{name}-??.webp")) // 1024

@@ -136,3 +136,24 @@ footer.slim{padding:2rem 0;font-size:.95rem}
 .ph h1{overflow-wrap:break-word;hyphens:auto}
 .paper-page th.span{background:#fff;vertical-align:middle;border-right:1px solid #e3e8ef}
 @media(max-width:700px){.frame .prow{width:100%!important}.frame .prow.many{flex-wrap:wrap;row-gap:.8rem}.frame .prow.many{justify-content:center}.frame .prow.many .panel{flex:1 1 40%!important;max-width:calc(50% - .25rem)}}
+/* Figure viewer */
+.viewer-open{overflow:hidden}
+.viewer-box{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;display:none;flex-direction:column}
+.viewer-box[open]{display:flex}
+.viewer-box::backdrop{background:rgba(14,25,48,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vb-bar{display:flex;align-items:center;gap:1rem;padding:.9rem 1.25rem;font:600 .95rem var(--display)}
+.vb-name{margin-right:auto}
+.vb-count{color:#c5cfe2;font-weight:500}
+.vb-pdf{color:#fff;font-weight:500}
+.vb-close{display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:50%;width:2.6rem;height:2.6rem;cursor:pointer}
+.vb-stage{flex:1;min-height:0;overflow:auto;display:flex;padding:0 4.5rem}
+.vb-stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:8px;padding:.75rem;cursor:zoom-in;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vb-stage.actual img{max-width:none;max-height:none;cursor:zoom-out}
+.vb-caption{max-width:80ch;margin:.75rem auto 1.1rem;padding:0 1.25rem;text-align:center;color:#dfe6f3;font-size:.98rem;line-height:1.5}
+.vb-nav{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:50%;width:3.2rem;height:3.2rem;cursor:pointer}
+.vb-prev{left:.8rem}.vb-next{right:.8rem}
+.vb-nav:hover,.vb-close:hover{background:rgba(255,255,255,.25)}
+.viewer-box :focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.vb-stage{padding:0 .5rem}.vb-nav{top:auto;bottom:.6rem;transform:none;width:2.6rem;height:2.6rem;font-size:2rem}.vb-caption{margin-bottom:3.6rem;font-size:.9rem}.vb-count{display:none}}
+.vb-close svg{width:1.3rem;height:1.3rem}.vb-nav svg{width:1.6rem;height:1.6rem}
+.viewer-box:focus{outline:none}

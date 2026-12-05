@@ -217,14 +217,16 @@ def figure_html(slug, name, caption, number):
         cells = ""
         for p in row["panels"]:
             sub_label = f'<span class="sub">{p["label"]}</span>' if p["label"] else ""
-            cells += (f'<div class="panel" style="flex:{p["aspect"] * 100:.2f} 1 0"><a href="{p["zoom"]}" target="_blank" rel="noopener" title="Open full size">'
+            pdf = f' data-pdf="{p["pdf"]}"' if p.get("pdf") else ""
+            name = f'Figure {number}' + (f', {p["label"]}' if p["label"] else "")
+            cells += (f'<div class="panel" style="flex:{p["aspect"] * 100:.2f} 1 0"><a href="{p["zoom"]}" class="zoomable" data-name="{html.escape(name, quote=True)}"{pdf} aria-label="Enlarge {html.escape(name, quote=True)}">'
                       f'<img src="{p["src"]}" alt="{alt}" loading="lazy" style="aspect-ratio:{p["aspect"]}"></a>{sub_label}</div>')
         share = row.get("share", 1)
         style = f' style="width:{share * 100:.2f}%"' if share < 1 else ""
         many = " many" if len(row["panels"]) > 2 else ""
         rows += f'{label}<div class="prow{many}"{style}>{cells}</div>'
     return (f'<figure class="fig" style="--w:{fig["width"]}px"><div class="frame">{rows}</div>'
-            f'<figcaption><b>Figure {number}.</b> {caption} <span class="zoom-hint">Select the figure to open it at full size.</span></figcaption></figure>')
+            f'<figcaption><b>Figure {number}.</b> {caption} <span class="zoom-hint">Select the figure to enlarge it.</span></figcaption></figure>')
 
 
 def author_list(raw, marks):
