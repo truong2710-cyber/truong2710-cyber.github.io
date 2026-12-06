@@ -120,6 +120,16 @@ awards = rows([
 ])
 skills = rows([("Programming", "Python, C/C++, Java, SQL, LaTeX", ""), ("Languages", "Vietnamese, English", "")])
 
+news = "".join(f'<li><time>{when}</time><p>{what}</p></li>' for when, what in [
+    ("Sep 2026", "Started the master’s in Data and AI (PhD Track) at Institut Polytechnique de Paris."),
+    ("Jun 2026", "Our paper on multi-rater few-shot medical image segmentation was accepted to MICCAI 2026."),
+    ("Jan 2026", "STEAM was published in <i>Computer Networks</i>."),
+    ("Nov 2025", "Joined MBZUAI as a visiting researcher."),
+    ("Oct 2025", "Our work on low-rank prompt adaptation appeared at an ICCV 2025 workshop."),
+    ("Mar 2025", "SPARTA-GEMSTONE was published in <i>Journal of Network and Computer Applications</i>."),
+    ("Nov 2024", "Our scene-adaptive object detection paper was an oral at BMVC 2024."),
+])
+
 contact = [("Email", "mailto:" + html.escape(email))] if email else []
 contact += [("GitHub", "https://github.com/truong2710-cyber"),
             ("LinkedIn", "https://www.linkedin.com/in/truongvu2710/"),
@@ -159,6 +169,7 @@ page = head + f"""<body><a class="skip" href="#main">Skip to content</a><header>
 <div class="areas"><div style="--c:var(--r2)"><h3>Medical image analysis</h3><p>Few-shot segmentation that respects how individual raters differ.</p></div>
 <div style="--c:var(--r1)"><h3>Efficient object detection</h3><p>Scene adaptation and prompt tuning for open-vocabulary detectors.</p></div>
 <div style="--c:var(--r3)"><h3>Network optimization</h3><p>Heuristic and evolutionary algorithms for wireless sensor networks.</p></div></div></section>
+<section id="news"><h2>News</h2><ul class="news">{news}</ul></section>
 <section id="publications"><h2>Publications</h2><div class="filters" role="group" aria-label="Filter publications"><button data-filter="all" aria-pressed="true">All</button><button data-filter="med" aria-pressed="false">Medical imaging</button><button data-filter="cv" aria-pressed="false">Object detection</button><button data-filter="wsn" aria-pressed="false">Sensor networks</button></div>
 {pubs}</section>
 <section id="cv"><h2>CV</h2><h3 class="sub first">Experience</h3>{experience}<h3 class="sub">Education</h3>{education}<h3 class="sub">Awards and certificates</h3>{awards}

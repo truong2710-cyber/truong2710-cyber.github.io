@@ -207,3 +207,9 @@ nav strong{flex-basis:calc(100% - 44px - clamp(.35rem,8vw - 1.25rem,1.5rem));min
 @media(max-width:860px){nav a{text-align:center}}
 @media(max-width:360px){nav a{font-size:.94rem}}
 .row ul+p,.row p+ul{margin-top:.45rem}
+
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;align-items:baseline;grid-template-columns:240px minmax(0,1fr);gap:2rem;padding:.55rem 0}
+.news time{font:500 1rem var(--display);color:var(--muted)}
+.news p{margin:0;max-width:68ch}
+@media (max-width:700px){.news li{grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem}}
