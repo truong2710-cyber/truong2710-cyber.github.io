@@ -155,7 +155,7 @@ page = head + f"""<body><a class="skip" href="#main">Skip to content</a><header>
 <section id="about"><h2>About</h2><div class="about"><img src="/img/portrait.jpg" alt="Portrait of Truong Q. Vu" width="414" height="547"><div>
 <p>I am pursuing a master’s in Data and AI (PhD Track) at Institut Polytechnique de Paris. My research focuses on medical imaging, especially multi-rater few-shot segmentation.</p>
 <p>I was a visiting researcher at Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) with Assistant Professor Yutong Xie. Before that, I was an AI Resident at VinAI Research and Qualcomm AI Research, working on efficient object detection with Prof. Minh Hoai Nguyen.</p>
-<p>I received my bachelor’s degree in Computer Science from the Talented Program at Hanoi University of Science and Technology in 2023, ranked first with a GPA of 3.9/4.0.</p></div></div>
+<p>I received my bachelor’s degree in Computer Science from the Talented Program at Hanoi University of Science and Technology in 2023, with a GPA of 3.90/4.0, the highest in the program.</p></div></div>
 <div class="areas"><div style="--c:var(--r2)"><h3>Medical image analysis</h3><p>Few-shot segmentation that respects how individual raters differ.</p></div>
 <div style="--c:var(--r1)"><h3>Efficient object detection</h3><p>Scene adaptation and prompt tuning for open-vocabulary detectors.</p></div>
 <div style="--c:var(--r3)"><h3>Network optimization</h3><p>Heuristic and evolutionary algorithms for wireless sensor networks.</p></div></div></section>
